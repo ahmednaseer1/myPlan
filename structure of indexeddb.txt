@@ -2,14 +2,14 @@ i am making this indexeddb:
     users: "id, username",
     goals: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
     task: "++id, userId, goalId, createdAt, updatedAt, needsBackup, deletedAt",
-    subtask: "++id, userId, taskId, createdAt, updatedAt, needsBackup, deletedAt",
+    subTask: "++id, userId, taskId, createdAt, updatedAt, needsBackup, deletedAt",
     schedules: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
     notes: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
-    noteContexts: "id, userId, notesId, createdAt, updatedAt,  needBackup, DeletedAt",
+    notesContexts: "id, userId, notesId, createdAt, updatedAt,  needsBackup, deletedAt",
     workout: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
-    foodInTake: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
-    learnSkill: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
-    checkpoints: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    foodIntake: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    learnSkills: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    checkPoints: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
     successChecklist: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
     dailyTimeTable:"++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
     anyTracker:"++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
@@ -23,7 +23,9 @@ id
 userId
 title
 description
-status(pending, running, due, completed) default is (pending)
+status(pending, running, completed) default is (pending)
+startingDate
+AchiveTillDate or endDate
 type(for face, for body health, more...)
 createdAt
 updatedAt
@@ -49,8 +51,7 @@ userId
 taskId
 title
 description
-status(pending, running, due, completed) default is (pending)
-repetition
+status(pending completed) default is (pending)
 createdAt
 updatedAt
 needBackup
@@ -62,6 +63,9 @@ userId
 title
 description
 repetition
+startTime
+endTime
+timezone
 createdAt
 updatedAt
 needBackup
@@ -82,6 +86,7 @@ id
 userId
 notesId
 context
+order: number
 createdAt
 updatedAt
 needBackup
@@ -115,7 +120,7 @@ userId
 purpose
 description
 category
-topics
+topics(json) e.g. {micro-electronics: "pending", chips: "completed"}
 createdAt
 updatedAt
 needBackup
@@ -126,6 +131,7 @@ id
 userId
 title
 description
+checkPoints(json) e.g. {point1(replaced by point names):"completed", point2:"pending"..... pointn:"pending"}
 createdAt
 updatedAt
 needBackup
@@ -137,6 +143,7 @@ userId
 title
 description
 status(pending, completed) default pending
+completedAt
 createdAt
 updatedAt
 needBackup
@@ -146,6 +153,10 @@ dailyTimeTable:
 id
 userId
 taskId
+date: string // YYYY-MM-DD
+startTime
+endTime
+status
 createdAt
 updatedAt
 needBackup
@@ -158,6 +169,7 @@ title(e.g. sleep, cloths, haircare)
 description
 needed
 got
+unit?: string // hours, kg, times, etc
 createdAt
 updatedAt
 needBackup
@@ -168,6 +180,7 @@ id
 userId
 title
 description
+category
 createdAt
 updatedAt
 needBackup
@@ -179,6 +192,9 @@ userId
 title
 workoutId
 description
+value: number
+unit: 'kg' | 'lb'
+date: string
 createdAt
 updatedAt
 needBackup
@@ -188,7 +204,8 @@ deletedAt
 media:
 id
 userId
-anyId(json)(example: {noteId:2} or {weightBoardId} or {visionBoardId})
+linkedType: 'note' | 'goal' | 'visionBoard' | 'weightBoard'
+linkedId: number
 createdAt
 updatedAt
 needBackup

@@ -90,6 +90,17 @@
   overflow: hidden;
 }
 
+.goalBarFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: white;
+  border-radius: 6px;
+  z-index: 0;
+}
+
+
 .goalBarTitle {
   font-size: 12px;
   color: rgba(0, 0, 0, 0.8);
