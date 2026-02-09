@@ -1,0 +1,100 @@
+.comp {
+    margin: 10px;
+    overflow-x: auto;
+    overflow-y: auto;
+    white-space: nowrap;
+}
+
+/* top compnent */
+/* time lines */
+.yearDisplay {
+    z-index: 1;
+}
+
+.yearDisplay>h3 {
+    position: sticky;
+    
+}
+
+.timeScaleWrapper {
+    display: flex;
+    align-items: center;
+    margin: 40px 0px 10px 0px;
+    width: max-content;
+}
+
+.timeScale {
+    position: relative;
+    height: 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.36);
+    margin-right: 2px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.barFill {
+    height: 100%;
+    background-color: white;
+    border-radius: 5px;
+    transition: width 0.4s ease-in-out;
+}
+
+.monthLabel {
+    position: absolute;
+    top: -18px;
+    left: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.goalTitle {
+    font-size: small;
+    text-align: start;
+    padding: 0px 5px;
+}
+
+.todayMarker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: red;
+}
+
+.progressBar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goalRow {
+  display: flex;
+  flex-direction: column;
+}
+
+.goalTimeline {
+  position: relative;
+  height: 24px;
+  width: max-content;
+}
+
+.goalBar {
+  position: absolute;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  overflow: hidden;
+}
+
+.goalBarTitle {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}

@@ -1,0 +1,195 @@
+i am making this indexeddb:
+    users: "id, username",
+    goals: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    task: "++id, userId, goalId, createdAt, updatedAt, needsBackup, deletedAt",
+    subtask: "++id, userId, taskId, createdAt, updatedAt, needsBackup, deletedAt",
+    schedules: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    notes: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    noteContexts: "id, userId, notesId, createdAt, updatedAt,  needBackup, DeletedAt",
+    workout: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    foodInTake: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    learnSkill: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    checkpoints: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    successChecklist: "++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    dailyTimeTable:"++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    anyTracker:"++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    visionBoard:"++id, userId, createdAt, updatedAt, needsBackup, deletedAt",
+    weightBoard:"++id, userId, createdAt, updatedAt, needsBackup, deletedAt",      
+    media:"id, userId, createdAt, updatedAt, needsBackup, deletedAt"
+
+this is the style they will be stored in:
+goals:
+id
+userId
+title
+description
+status(pending, running, due, completed) default is (pending)
+type(for face, for body health, more...)
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+task:
+id
+userId
+goalId
+title
+description
+repetition
+status(pending, running, due, completed) default is (pending)
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+subTask:
+id
+userId
+taskId
+title
+description
+status(pending, running, due, completed) default is (pending)
+repetition
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+schedules:
+id
+userId
+title
+description
+repetition
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+notes:
+id
+userId
+title
+description
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+notesContext:
+id
+userId
+notesId
+context
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+
+workout:
+id
+userId
+title
+description
+AddedIn(true or false)
+category
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+foodIntake:
+id
+userId
+context
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+learnSkills:
+id
+userId
+purpose
+description
+category
+topics
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+checkPoints:
+id
+userId
+title
+description
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+successChecklist:
+id
+userId
+title
+description
+status(pending, completed) default pending
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+dailyTimeTable:
+id
+userId
+taskId
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+anyTracker:
+id
+userId
+title(e.g. sleep, cloths, haircare)
+description
+needed
+got
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+visionBoard:
+id
+userId
+title
+description
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+weightBoard:
+id
+userId
+title
+workoutId
+description
+createdAt
+updatedAt
+needBackup
+deletedAt
+
+
+media:
+id
+userId
+anyId(json)(example: {noteId:2} or {weightBoardId} or {visionBoardId})
+createdAt
+updatedAt
+needBackup
+deletedAt
