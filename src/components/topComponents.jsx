@@ -2,6 +2,7 @@ import "../styles/components.css"
 import ProgressBarYear from "./subComponents/progressBar";
 import { CreateSettings } from "./subComponents/creatingSection";
 import TaskAndSubtask from "./subComponents/taskAndSubtask";
+import { Notes } from "./subComponents/notes";
 
 export default function TimeLineComponent() {
     const year = new Date().getFullYear();
@@ -33,6 +34,14 @@ export function AllTaskAndSubtask() {
     return (
         <>
             <TaskAndSubtask />
+        </>
+    )
+}
+
+export function AllNotes(){
+    return(
+        <>
+            <Notes/>
         </>
     )
 }

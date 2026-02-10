@@ -22,6 +22,12 @@ function App() {
     init();
   }, []);
 
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js");
+    }
+}, []);
+
   return (
     <BrowserRouter>
       <Routes>

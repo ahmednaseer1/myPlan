@@ -3,11 +3,10 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import { TbBurger } from "react-icons/tb";
 import "../styles/home.css"
 import { useState } from "react";
-import TimeLineComponent, { CreateGoal, AllTaskAndSubtask } from "../components/topComponents";
-import PieChart from "../components/bottomLeftComponents";
+import TimeLineComponent, { CreateGoal, AllTaskAndSubtask, AllNotes } from "../components/topComponents";
+import { CreateSuccess, SuccessChart } from "../components/bottomLeftComponents";
 import WaterCount from "../components/bottomRightComponents";
 import { db } from "../indexeddb/db";
-
 
 const exportToJSON = async () => {
     try {
@@ -157,7 +156,7 @@ export default function Home() {
 
     const [activeSlider, setActiveSlider] = useState(null);
     const [topSecId, setTopSecId] = useState("1")
-    const [leftSecId, setLeftSecId] = useState("1")
+    const [leftSecId, setLeftSecId] = useState("3")
     const [rightSecId, setRightSecId] = useState("1")
 
     const toggleSlider = (sliderName) => {
@@ -175,13 +174,19 @@ export default function Home() {
         if (topSecId === "3") {
             return <AllTaskAndSubtask />
         }
+        if(topSecId === "4"){
+            return <AllNotes/>
+        }
 
     }
 
     const LeftSec = () => {
 
-        if (leftSecId === "1") {
-            return <PieChart />
+        if (leftSecId === "2") {
+            return <CreateSuccess />
+        }
+        if (leftSecId === "3") {
+            return <SuccessChart />
         }
 
     }
@@ -228,6 +233,9 @@ export default function Home() {
                             <li onClick={() => { setTopSecId("3"); setActiveSlider(null) }}>
                                 Tasks & Sub task
                             </li>
+                            <li onClick={() => { setTopSecId("4"); setActiveSlider(null) }}>
+                                notes
+                            </li>
 
                             <li onClick={exportToJSON}>
                                 Save data (JSON)
@@ -251,8 +259,8 @@ export default function Home() {
                                 isOpen={activeSlider === 'left'}
                                 onClose={() => setActiveSlider(null)}
                             >
-                                <li onClick={() => { setLeftSecId("1"); setActiveSlider(null) }}>Pie chart</li>
-                                <li onClick={() => { setLeftSecId("2"); setActiveSlider(null) }}>success chart</li>
+                                <li onClick={() => { setLeftSecId("2"); setActiveSlider(null) }}>create success</li>
+                                <li onClick={() => { setLeftSecId("3"); setActiveSlider(null) }}>Success chart</li>
                             </SideSlide>
                         </nav>
                         <LeftSec />

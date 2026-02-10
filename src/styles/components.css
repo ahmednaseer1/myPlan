@@ -1,65 +1,86 @@
 .comp {
-    margin: 10px;
-    overflow-x: auto;
-    overflow-y: auto;
-    white-space: nowrap;
+  margin: 10px;
+  overflow-x: auto;
+  overflow-y: auto;
+  white-space: nowrap;
+}
+
+.compn {
+  margin: 10px;
+  overflow-x: auto;
+  overflow-y: auto;
+  white-space: nowrap;
+  display: flex;
+  /* justify-content: center; */
+  align-items: center;
+  flex-direction: column;
+}
+
+.compnt {
+  margin: 10px;
+  overflow-x: auto;
+  overflow-y: auto;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* top compnent */
 /* time lines */
 .yearDisplay {
-    z-index: 1;
+  z-index: 1;
 }
 
 .yearDisplay>h3 {
-    position: sticky;
-    
+  position: sticky;
+
 }
 
 .timeScaleWrapper {
-    display: flex;
-    align-items: center;
-    margin: 40px 0px 10px 0px;
-    width: max-content;
+  display: flex;
+  align-items: center;
+  margin: 40px 0px 10px 0px;
+  width: max-content;
 }
 
 .timeScale {
-    position: relative;
-    height: 20px;
-    border-right: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.36);
-    margin-right: 2px;
-    border-radius: 10px;
-    flex-shrink: 0;
+  position: relative;
+  height: 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.36);
+  margin-right: 2px;
+  border-radius: 10px;
+  flex-shrink: 0;
 }
 
 .barFill {
-    height: 100%;
-    background-color: white;
-    border-radius: 5px;
-    transition: width 0.4s ease-in-out;
+  height: 100%;
+  background-color: white;
+  border-radius: 5px;
+  transition: width 0.4s ease-in-out;
 }
 
 .monthLabel {
-    position: absolute;
-    top: -18px;
-    left: 4px;
-    font-size: 12px;
-    white-space: nowrap;
+  position: absolute;
+  top: -18px;
+  left: 4px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .goalTitle {
-    font-size: small;
-    text-align: start;
-    padding: 0px 5px;
+  font-size: small;
+  text-align: start;
+  padding: 0px 5px;
 }
 
 .todayMarker {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: red;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: red;
 }
 
 .progressBar {
@@ -108,4 +129,107 @@
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
+}
+
+/* notes */
+
+.notesContainer {
+  margin: 10px;
+  overflow-x: auto;
+  overflow-y: auto;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.noteRow {
+  display: grid;
+  grid-template-columns: 70% 30%;
+}
+
+.notesI {
+  width: 100%;
+  padding: 6px 10px;
+  border: solid 1px rgba(128, 128, 128, 0.5);
+  border-radius: 10px;
+}
+
+.notesDe {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 8% 5% 10% 30% 10% 30%;
+  padding: 10px;
+  overflow: hidden;
+  gap: 5px;
+  text-align: center;
+}
+
+.detailContainer {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  border: solid 1px rgba(128, 128, 128, 0.5);
+  border-radius: 10px;
+}
+
+.addcon {
+  display: grid;
+  grid-template-columns: 70% 30%;
+}
+
+.detailSec {
+  padding: 5px;
+  height: fit-content;
+
+}
+
+.notesCon {
+  display: grid;
+  grid-template-columns: 70% 30%;
+}
+
+.contZoom{
+  display: grid;
+  height: 100%;
+  grid-template-rows: 10% 70% 10%;
+  gap: 5px;
+  padding: 5px;
+}
+
+.textA{
+  height: 100%;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.imageList {
+  height: 100%;
+  overflow-y: auto;
+  border: solid 1px rgba(128, 128, 128, 0.5);
+  border-radius: 10px;
+}
+
+.imageListView{
+  display: grid;
+  grid-template-rows: 10% 6% 10% ;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-align: center;
+  padding: 5px;
+}
+
+.imageGrid{
+  display: grid;
+  overflow-y: auto;
+  grid-template-columns: repeat(3, 31%);
+  gap: 10px;
+  padding: 5px;
+}
+
+.imagesN{
+  width: 100%;
+  object-fit: contain;
 }

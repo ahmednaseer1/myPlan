@@ -133,6 +133,7 @@ export async function createNoteContexts(
     order
 ) {
     const noteContexts = {
+        id: crypto.randomUUID(),
         userId,
         notesId,
         context,
@@ -316,13 +317,16 @@ export async function addMedia(
     userId,
     linkedType,
     linkedId,
-    blob
+    blob,
+    order = 0
 ) {
     const media = {
+        id: crypto.randomUUID(),
         userId,
         linkedType,
         linkedId,
         blob,
+        order,
         ...baseFields()
     };
     await db.media.put(media);
